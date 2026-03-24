@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Hospital System</title>
+
+<style>
+body { font-family: Arial; text-align: center; background:#f4f6f9; }
+h2 { background:#2c3e50; color:white; padding:10px; }
+
+.section { display:none; margin-top:20px; }
+
+input { padding:8px; margin:5px; width:220px; }
+
+button {
+    padding:10px;
+    margin:5px;
+    background:#27ae60;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+#output {
+    background:black;
+    color:lime;
+    padding:10px;
+    margin:20px auto;
+    width:80%;
+    height:200px;
+    overflow:auto;
+    text-align:left;
+}
+</style>
+</head>
+
+<body>
+
+<h2>🏥 Hospital Patient System</h2>
+
+<h3>Select Option</h3>
+
+<button onclick="showSection('patient')">Register Patient</button>
+<button onclick="showSection('visit')">Add Visit</button>
+<button onclick="showSection('search')">Search Patient</button>
+<button onclick="showSection('show')">Show Visits</button>
+<button onclick="run(5)">Count Visits</button>
+
+<!-- PATIENT -->
+<div id="patient" class="section">
+<input id="pid" placeholder="ID"><br>
+<input id="pname" placeholder="Name"><br>
+<input id="page" placeholder="Age"><br>
+<input id="pphone" placeholder="Phone"><br>
+<button onclick="run(1)">Submit</button>
+</div>
+
+<!-- VISIT -->
+<div id="visit" class="section">
+<input id="vid" placeholder="Patient ID"><br>
+<input id="vdate" placeholder="Date"><br>
+<input id="vdiag" placeholder="Diagnosis"><br>
+<input id="vpres" placeholder="Prescription"><br>
+<button onclick="run(2)">Submit</button>
+</div>
+
+<!-- SEARCH -->
+<div id="search" class="section">
+<input id="sid" placeholder="Patient ID"><br>
+<button onclick="run(3)">Search</button>
+</div>
+
+<!-- SHOW -->
+<div id="show" class="section">
+<input id="sid2" placeholder="Patient ID"><br>
+<button onclick="run(4)">Show</button>
+</div>
+
+<h3>Output</h3>
+<div id="output">System Ready...</div>
+
+<script>
+var Module = {
+    print: function(text) {
+        let out = document.getElementById("output");
+        out.innerHTML += text + "<br>";
+        out.scrollTop = out.scrollHeight;
+    }
+};
+</script>
+
+<script src="app.js"></script>
+
+<script>
+function showSection(id) {
+    let s = document.getElementsByClassName("section");
+    for(let i=0;i<s.length;i++) s[i].style.display="none";
+    document.getElementById(id).style.display="block";
+}
+
+function run(ch) {
+
+    document.getElementById("output").innerHTML="";
+
+    let id=0,name="",age=0,phone="",date="",diag="",pres="";
+
+    if(ch==1){
+        id=parseInt(pid.value);
+        name=pname.value;
+        age=parseInt(page.value);
+        phone=pphone.value;
+
+        if(!id||!name||!age||!phone){alert("Fill all fields");return;}
+        if(age<1||age>120){alert("Invalid age");return;}
+    }
+
+    if(ch==2){
+        id=parseInt(vid.value);
+        date=vdate.value;
+        diag=vdiag.value;
+        pres=vpres.value;
+
+        if(!id||!date||!diag||!pres){alert("Fill all visit fields");return;}
+    }
+
+    if(ch==3){
+        id=parseInt(sid.value);
+        if(!id){alert("Enter ID");return;}
+    }
+
+    if(ch==4){
+        id=parseInt(sid2.value);
+        if(!id){alert("Enter ID");return;}
+    }
+
+    Module.ccall('handleChoice', null,
+        ['number','number','string','number','string','string','string','string'],
+        [ch,id,name,age,phone,date,diag,pres]
+    );
+}
+</script>
+
+</body>
+</html>
